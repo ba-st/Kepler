@@ -18,14 +18,11 @@ Class {
 { #category : 'instance creation' }
 Subscription class >> of: aSubjectOfInterest to: anEventType toBeNotifiedSending: aMessage [
 
-	AssertionChecker
-				enforce: [ aMessage argumentCount < 2 ]
-				because: 'Selector should have zero or one argument at most'.
+  AssertionChecker
+    enforce: [ ( LanguagePlatform current numberOfArgumentsOf: aMessage ) < 2 ]
+    because: 'Selector should have zero or one argument at most'.
 
-	^ self new
-		  initializeOf: aSubjectOfInterest
-		  to: anEventType
-		  toBeNotifiedSending: aMessage
+  ^ self new initializeOf: aSubjectOfInterest to: anEventType toBeNotifiedSending: aMessage
 ]
 
 { #category : 'accessing' }
@@ -51,10 +48,9 @@ Subscription >> message [
 { #category : 'notifying' }
 Subscription >> notifyAbout: anEvent [
 
-	message argumentCount = 0
-		ifTrue: [ subscriber perform: message ]
-		ifFalse: [
-		subscriber perform: message with:  anEvent ]
+  ( LanguagePlatform current numberOfArgumentsOf: message ) = 0
+    ifTrue: [ subscriber perform: message ]
+    ifFalse: [ subscriber perform: message with: anEvent ]
 ]
 
 { #category : 'accessing' }
