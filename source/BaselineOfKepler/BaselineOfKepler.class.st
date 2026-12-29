@@ -8,20 +8,20 @@ Class {
 { #category : 'baselines' }
 BaselineOfKepler >> baseline: spec [
 
-	<baseline>
-	spec for: #pharo do: [
-		self
-			setUpDependencies: spec;
-			setUpPackages: spec.
-		spec
-			group: 'Deployment' with: #( 'Core' 'Extended' );
-			group: 'CI' with: 'Tests';
-			group: 'Tools' with: #( 'Buoy-Tools' 'Deployment' );
-			group: 'Development' with: #( 'Tests' 'Tools' );
-			group: 'default' with: 'Development'.
-		spec postLoadDoIt: #postLoad
-		].
-	spec for: #( 'pharo10.x' 'pharo11.x' 'pharo12.x' 'pharo13.x' ) do: [ self setUpPharo10Packages: spec ]
+  <baseline>
+  spec for: #pharo do: [
+      self
+        setUpDependencies: spec;
+        setUpPackages: spec;
+        setUpToolsPackages: spec.
+      spec
+        group: 'Deployment' with: #( 'Core' 'Extended' );
+        group: 'CI' with: 'Tests';
+        group: 'Tools' with: #( 'Buoy-Tools' 'Deployment' );
+        group: 'Development' with: #( 'Tests' 'Tools' );
+        group: 'default' with: 'Development'.
+      spec postLoadDoIt: #postLoad
+    ]
 ]
 
 { #category : 'post load' }
@@ -45,7 +45,7 @@ BaselineOfKepler >> projectClass [
 BaselineOfKepler >> setUpDependencies: spec [
 
   spec
-    baseline: 'Buoy' with: [ spec repository: 'github://ba-st/Buoy:v8' ];
+    baseline: 'Buoy' with: [ spec repository: 'github://ba-st/Buoy:v9' ];
     project: 'Buoy-Deployment' copyFrom: 'Buoy' with: [ spec loads: 'Deployment' ];
     project: 'Buoy-SUnit' copyFrom: 'Buoy' with: [ spec loads: 'Dependent-SUnit-Extensions' ];
     project: 'Buoy-Tools' copyFrom: 'Buoy' with: [ spec loads: 'Tools' ]
@@ -70,10 +70,10 @@ BaselineOfKepler >> setUpPackages: spec [
     group: 'Tests' with: 'Kepler-Notifications-Tests'
 ]
 
-{ #category : 'initialization' }
-BaselineOfKepler >> setUpPharo10Packages: spec [
+{ #category : 'baselines' }
+BaselineOfKepler >> setUpToolsPackages: spec [
 
-	spec
-		package: 'Kepler-Development-Tools' with: [ spec requires: 'Kepler-System' ];
-		group: 'Tools' with: 'Kepler-Development-Tools'
+  spec
+    package: 'Kepler-Development-Tools' with: [ spec requires: 'Kepler-System' ];
+    group: 'Tools' with: 'Kepler-Development-Tools'
 ]
